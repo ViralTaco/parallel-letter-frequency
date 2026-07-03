@@ -1,14 +1,19 @@
 # Get the exercise name from the current directory
 get_filename_component(exercise ${CMAKE_CURRENT_SOURCE_DIR} NAME)
 
+# Get a source filename from the exercise name by replacing -'s with _'s
+string(REPLACE "-" "_" file ${exercise})
+
+if(NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${file}_test.cpp)
+    set(exercise "parallel-letter-frequency")
+    string(REPLACE "-" "_" file ${exercise})
+endif()
+
 # Basic CMake project
 cmake_minimum_required(VERSION 3.5.1)
 
 # Name the project after the exercise
 project(${exercise} CXX)
-
-# Get a source filename from the exercise name by replacing -'s with _'s
-string(REPLACE "-" "_" file ${exercise})
 
 # Implementation could be only a header
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${file}.cpp)
